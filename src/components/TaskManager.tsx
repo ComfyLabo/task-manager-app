@@ -36,7 +36,7 @@ const TaskManager: React.FC = () => {
   };
 
   // タスクを完了/未完了に切り替え
-  const toggleTask = (id) => {
+  const toggleTask = (id: string) => {
     setTasks(tasks.map(task => 
       task.id === id ? { ...task, completed: !task.completed } : task
     ));
