@@ -43,7 +43,7 @@ const TaskManager: React.FC = () => {
   };
 
   // タスクを削除
-  const deleteTask = (id) => {
+  const deleteTask = (id: string) => {
     setTasks(tasks.filter(task => task.id !== id));
   };
 
