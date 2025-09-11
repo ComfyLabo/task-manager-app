@@ -17,13 +17,11 @@ const TaskManager: React.FC = () => {
   const [newTask, setNewTask] = useState({ title: '', description: '', dueDate: '' });
   const [showAddForm, setShowAddForm] = useState(false);
   const [sortBy, setSortBy] = useState('dueDate');
-  
-  // 以下は元のコードをそのまま使用
 
   // タスクを追加
   const addTask = () => {
     if (newTask.title.trim()) {
-      const task = {
+      const task: Task = {
         id: Date.now(),
         ...newTask,
         completed: false,
@@ -36,40 +34,40 @@ const TaskManager: React.FC = () => {
   };
 
   // タスクを完了/未完了に切り替え
-  const toggleTask = (id: string) => {
+  const toggleTask = (id: number) => {
     setTasks(tasks.map(task => 
       task.id === id ? { ...task, completed: !task.completed } : task
     ));
   };
 
   // タスクを削除
-  const deleteTask = (id: string) => {
+  const deleteTask = (id: number) => {
     setTasks(tasks.filter(task => task.id !== id));
   };
 
   // タスクをソート
-  const sortedTasks = [...tasks].sort((a, b) => {
+  const sortedTasks = [...tasks].sort((a: Task, b: Task) => {
     if (sortBy === 'dueDate') {
       if (!a.dueDate && !b.dueDate) return 0;
       if (!a.dueDate) return 1;
       if (!b.dueDate) return -1;
-      return new Date(a.dueDate) - new Date(b.dueDate);
+      return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
     }
     return 0;
   });
 
   // 期限が近いかチェック
-  const isUrgent = (dueDate) => {
+  const isUrgent = (dueDate: string): boolean => {
     if (!dueDate) return false;
     const today = new Date();
     const due = new Date(dueDate);
-    const diffTime = due - today;
+    const diffTime = due.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     return diffDays <= 3 && diffDays >= 0;
   };
 
   // 期限が過ぎているかチェック
-  const isOverdue = (dueDate) => {
+  const isOverdue = (dueDate: string): boolean => {
     if (!dueDate) return false;
     const today = new Date();
     const due = new Date(dueDate);
@@ -77,7 +75,7 @@ const TaskManager: React.FC = () => {
   };
 
   // 日付をフォーマット
-  const formatDate = (dateString) => {
+  const formatDate = (dateString: string): string => {
     if (!dateString) return '';
     const date = new Date(dateString);
     return date.toLocaleDateString('ja-JP', { 
